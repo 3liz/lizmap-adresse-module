@@ -87,7 +87,9 @@ class adresseExportDoc extends HTMLElement {
             });
 
             $('.btn-export-doc-close').click(function () {
-                $('#button-adresse-exports').click();
+                // Native click on the menu link: jQuery does not trigger the native click of a link,
+                // and the docks are toggled by a native event listener since Lizmap 3.10
+                document.getElementById('button-adresse-exports').click();
                 return false;
             });
         }

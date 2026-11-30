@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Compatibility with Lizmap Web Client 3.10: close button of the docks, tabs of the numbering certificates
+* Address points are redrawn after a change of a street
+* Tests: project target version raised to Lizmap Web Client 3.8
+
 ## 1.4.0 - 2025-10-25
 
 * Max version to lizmap Web Client 3.9

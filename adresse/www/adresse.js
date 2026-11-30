@@ -30,8 +30,23 @@ lizAdresse = function () {
         lizMap.addMessage(aMessage, aType, aClose).attr('id', 'lizmap-adresse-message');
         adresseMessageTimeoutId = window.setTimeout(cleanAdresseMessage, 5000);
     }
+    /**
+     * Redraw the layer of the address points, after a change of a street.
+     *
+     * A parameter of the WMS source is changed, so that the browser does not answer from its cache.
+     * Same method as the edition of Lizmap (redrawLayerSource in edition.js).
+     */
     function redrawPointAdresseLayer() {
-        lizMap.mainLizmap.map.getLayerByName('v_point_adresse').getSource().changed();
+        const olLayer = lizMap.mainLizmap.map.getLayerByName(adresseConfig['point_adresse']['name']);
+        if (!olLayer) {
+            return;
+        }
+        const source = olLayer.getSource();
+        if (typeof source.updateParams === 'function') {
+            source.updateParams({ 'LIZMAP_REDRAW': Date.now() });
+        } else {
+            source.refresh();
+        }
     }
     lizMap.events.on({
         'lizmapeditiongeometryupdated': function (e) {
@@ -118,7 +133,8 @@ lizAdresse = function () {
                     btnBar = self.next('span.popupButtonBar');
                 }
                 var btn = $('<button></button>');
-                btn.addClass("btn btn-mini popup-adresse-reverse");
+                // btn-mini for Bootstrap 2 (before Lizmap 3.10), btn-sm for Bootstrap 5
+                btn.addClass("btn btn-mini btn-sm popup-adresse-reverse");
                 var icon = $('<i></i>');
                 var url = adresseConfig['urls']['update'];
                 var options = {};

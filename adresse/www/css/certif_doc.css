@@ -11,3 +11,27 @@
 .adresse-certificats dd {
     border-bottom: 1px solid lightgray;
 }
+
+/*
+Lizmap 3.10 and above (Bootstrap 5): flat tabs like the forms of Lizmap, with only a bigger bottom
+border for the active tab. The class adresse-bs5 is added by certif_doc.js to the tabs container.
+*/
+#adresse-certificats .adresse-bs5 ul.nav-tabs {
+    border-bottom: 1px solid var(--color-contrasted-elements-light);
+}
+
+#adresse-certificats .adresse-bs5 .nav-tabs > li > a.nav-link {
+    color: var(--color-text-primary);
+    padding: 5px;
+    border: none;
+}
+
+#adresse-certificats .adresse-bs5 .nav-tabs > li > a.nav-link:hover,
+#adresse-certificats .adresse-bs5 .nav-tabs > li > a.nav-link:focus,
+#adresse-certificats .adresse-bs5 .nav-tabs > li > a.nav-link.active {
+    background: none;
+    border: none;
+    border-bottom: 3px solid var(--color-contrasted-elements);
+    color: var(--color-text-primary);
+    text-decoration: none;
+}

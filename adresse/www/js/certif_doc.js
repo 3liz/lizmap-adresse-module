@@ -1,3 +1,41 @@
+/**
+ * Check if Lizmap uses Bootstrap 5 (Lizmap 3.10 and above) or Bootstrap 2 (before).
+ *
+ * Bootstrap 5 is loaded as a script which defines the global object bootstrap.
+ *
+ * @return {boolean} True for Bootstrap 5
+ */
+function adresseIsBootstrap5() {
+    return typeof window.bootstrap !== 'undefined' && typeof window.bootstrap.Tab !== 'undefined';
+}
+
+/**
+ * Adapt the tabs of the certificate form, written for Bootstrap 2, to Bootstrap 5.
+ *
+ * With Bootstrap 2 (before Lizmap 3.10), nothing is changed. With Bootstrap 5, the links of the tabs
+ * get the class nav-link and the attribute data-bs-toggle, the active tab is marked on its link,
+ * and the container gets the class adresse-bs5 used by the CSS.
+ *
+ * @param {HTMLElement} container - The element containing the ul.nav-tabs and the div.tab-pane
+ */
+function adresseAdaptTabs(container) {
+    if (!container || !adresseIsBootstrap5()) {
+        return;
+    }
+    container.classList.add('adresse-bs5');
+    for (const item of container.querySelectorAll('ul.nav-tabs > li')) {
+        const link = item.querySelector('a');
+        item.classList.add('nav-item');
+        link.classList.add('nav-link');
+        link.setAttribute('data-bs-toggle', 'tab');
+        link.removeAttribute('data-toggle');
+        if (item.classList.contains('active')) {
+            link.classList.add('active');
+            item.classList.remove('active');
+        }
+    }
+}
+
 class adresseCertifNum extends HTMLElement {
 
     constructor() {
@@ -57,6 +95,9 @@ class adresseCertifNum extends HTMLElement {
         html += '</div > ';
 
         this.innerHTML = html;
+
+        // Tabs with Bootstrap 5 for Lizmap 3.10 and above
+        adresseAdaptTabs(this.querySelector('.tabbable'));
 
         lizMap.events.on({
             uicreated: () => {
@@ -210,7 +251,9 @@ class adresseCertifNum extends HTMLElement {
             }
 
             $('.btn-certif-num-close').click(function () {
-                $('#button-adresse-certificats').click();
+                // Native click on the menu link: jQuery does not trigger the native click of a link,
+                // and the docks are toggled by a native event listener since Lizmap 3.10
+                document.getElementById('button-adresse-certificats').click();
                 return false;
             });
         }
