@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @author    Pierre DRILLIN
  *
@@ -11,7 +12,7 @@
  *
  * @license    Mozilla Public Licence
  */
-class adresseDockableListener extends \jEventListener
+class adresseDockableListener extends jEventListener
 {
     public function onmapMiniDockable($event)
     {
@@ -34,14 +35,14 @@ class adresseDockableListener extends \jEventListener
 
         list($code, $message) = $adresseCheck->allCheck();
         if ($code == 'error') {
-            \jLog::log($message, 'warning');
+            jLog::log($message, 'warning');
 
             return;
         }
 
         list($code, $message) = $adresseCheck->checkProjectLayer('v_commune');
         if ($code == 'error') {
-            \jLog::log($message, 'warning');
+            jLog::log($message, 'warning');
         }
 
         // Project name must contains 'adresse' to enable the module
@@ -63,7 +64,7 @@ class adresseDockableListener extends \jEventListener
 
         list($code, $message) = $adresseCheck->checkProjectLayer('v_certificat');
         if ($code == 'error') {
-            \jLog::log($message, 'warning');
+            jLog::log($message, 'warning');
         }
 
         // Project name must contains 'adresse' to enable the module

@@ -1,4 +1,8 @@
 <?php
+
+use Jelix\Installer\Module\API\ConfigurationHelpers;
+use Jelix\Installer\Module\Configurator;
+
 /**
  * @author    Laurent Jouanneau
  * @copyright 2022 3liz
@@ -11,14 +15,14 @@
 /**
  * Configurator for Lizmap 3.6+.
  */
-class adresseModuleConfigurator extends \Jelix\Installer\Module\Configurator
+class adresseModuleConfigurator extends Configurator
 {
     public function getDefaultParameters()
     {
         return array();
     }
 
-    public function configure(Jelix\Installer\Module\API\ConfigurationHelpers $helpers)
+    public function configure(ConfigurationHelpers $helpers)
     {
         // Copy CSS and JS assets
         $helpers->copyDirectoryContent('../www/css', jApp::wwwPath('adresse/css'), true);

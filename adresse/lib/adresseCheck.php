@@ -1,4 +1,7 @@
 <?php
+
+use Lizmap\Project\Project;
+
 /**
  * @author    Pierre DRILLIN
  *
@@ -17,7 +20,7 @@ class adresseCheck
     protected $profile;
 
     /**
-     * @var \Lizmap\Project\Project
+     * @var Project
      */
     protected $lizmap_project;
 
@@ -32,8 +35,8 @@ class adresseCheck
     );
 
     /**
-     * @param \Lizmap\Project\Project $lizmap_project
-     * @param mixed                   $profile
+     * @param Project $lizmap_project
+     * @param mixed   $profile
      */
     public function __construct(adresseSearch $utils, $lizmap_project, $profile)
     {
@@ -54,7 +57,7 @@ class adresseCheck
         }
 
         if (!$this->lizmap_project->checkAcl()) {
-            return array('error', \jLocale::get('view~default.repository.access.denied'));
+            return array('error', jLocale::get('view~default.repository.access.denied'));
         }
 
         return array('success', 'Project is good');

@@ -1,4 +1,7 @@
 <?php
+
+use Lizmap\Project\Project;
+
 /**
  * @author    Pierre DRILLIN
  * @copyright 2020 3liz
@@ -20,7 +23,7 @@ class adresseSearch
      */
     private function query($sql, $profile, $params = null)
     {
-        $cnx = \jDb::getConnection($profile);
+        $cnx = jDb::getConnection($profile);
         $cnx->beginTransaction();
 
         try {
@@ -28,7 +31,7 @@ class adresseSearch
             $resultset->execute($params);
             $data = $resultset->fetchAll();
             $cnx->commit();
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $cnx->rollback();
 
             return array(
@@ -71,8 +74,8 @@ class adresseSearch
     /**
      * Get profile from project and layer name.
      *
-     * @param \Lizmap\Project\Project $lizmap_project Lizmap Project
-     * @param string                  $layerName      Layer Name
+     * @param Project $lizmap_project Lizmap Project
+     * @param string  $layerName      Layer Name
      *
      * @return string or null
      */
@@ -91,8 +94,8 @@ class adresseSearch
     /**
      * Get layer from project and layer name.
      *
-     * @param \Lizmap\Project\Project $lizmap_project Lizmap Project
-     * @param string                  $layerName      Layer Name
+     * @param Project $lizmap_project Lizmap Project
+     * @param string  $layerName      Layer Name
      *
      * @return object or null
      */

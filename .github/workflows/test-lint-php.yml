@@ -4,9 +4,13 @@ on:
   push:
     paths:
       - '**.php'
+      - '.php-cs-fixer.dist.php'
+      - '.github/workflows/test-lint-php.yml'
   pull_request:
     paths:
       - '**.php'
+      - '.php-cs-fixer.dist.php'
+      - '.github/workflows/test-lint-php.yml'
 
 jobs:
   php-cs-fixer:
@@ -15,6 +19,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: PHP-CS-Fixer
-      uses: docker://oskarstark/php-cs-fixer-ga
+      # Same version as Lizmap Web Client, it must match the one from the Makefile
+      uses: docker://ghcr.io/php-cs-fixer/php-cs-fixer:3.69-php8.1
       with:
-        args: --config=.php-cs-fixer.dist.php --diff --dry-run
+        args: check --config=.php-cs-fixer.dist.php --allow-risky=yes --diff

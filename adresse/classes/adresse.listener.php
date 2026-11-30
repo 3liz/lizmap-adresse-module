@@ -35,7 +35,7 @@ class adresseListener extends jEventListener
 
         list($code, $message) = $adresseCheck->allCheck();
         if ($code == 'error') {
-            \jLog::log($message, 'warning');
+            jLog::log($message, 'warning');
 
             return;
         }
@@ -55,17 +55,17 @@ class adresseListener extends jEventListener
                 'user' => $user_login,
                 'point_adresse' => array(
                     'id' => $player->getId(),
-                    'name' => $player->getName()
+                    'name' => $player->getName(),
                 ),
                 'voie' => array(
                     'id' => $vlayer->getId(),
-                    'name' => $vlayer->getName()
+                    'name' => $vlayer->getName(),
                 ),
                 'urls' => array(
                     'select' => jUrl::get('adresse~service:select'),
-                    'update' => jUrl::get('adresse~service:update')
-                )
-            )
+                    'update' => jUrl::get('adresse~service:update'),
+                ),
+            ),
         );
 
         $js = array();
